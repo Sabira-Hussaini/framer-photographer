@@ -1,0 +1,113 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  background: #f3f3f3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 100vh;
+  padding: 120px 60px; /* big but safe */
+  gap: 120px;
+  flex-direction: column;
+  background: #f3f3f3;
+}
+
+.flex1,
+.flex2 {
+  display: flex;
+  gap: 100px;
+}
+
+/* Image Cards */
+.Img1,
+.Img2,
+.Img3,
+.Img4,
+.Img5 {
+  background: white;
+  padding: 5px 5px 15px;
+  border-radius: 14px;
+  box-shadow: 0 25px 40px rgba(0,0,0,0.15);
+  width: 220px;
+  transition: 0.4s ease;
+
+  opacity: 0;
+  transform: translateY(100vh) rotate(var(--rotate));
+  animation: slideUp 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--rotate));
+  }
+}
+
+.Img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* Rotations */
+.Img1 { --rotate: -18deg; }
+.Img2 { --rotate: 5deg; }
+.Img3 { --rotate: 12deg; }
+.Img4 { --rotate: 15deg; }
+.Img5 { --rotate: -8deg; }
+
+
+/* =======================
+   ONLY RESPONSIVE FIX
+======================= */
+
+@media (max-width: 1200px) {
+  .flex1,
+  .flex2 {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .flex {
+    padding: 80px 20px;
+    gap: 80px;
+  }
+
+  .flex1,
+  .flex2 {
+    gap: 50px;
+  }
+
+  .Img1,
+  .Img2,
+  .Img3,
+  .Img4,
+  .Img5 {
+    width: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .flex1,
+  .flex2 {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .Img1,
+  .Img2,
+  .Img3,
+  .Img4,
+  .Img5 {
+    width: 85%;
+  }
+}
